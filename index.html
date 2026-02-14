@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LunaHealth - Women's Wellness & Health</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Starfield Canvas -->
+    <canvas id="starfieldCanvas"></canvas>
+
+    <!-- Floating moon particles -->
+    <div class="moon-particles" id="moonParticles"></div>
+
+    <!-- Navigation -->
+    <nav class="main-nav" id="mainNav">
+        <div class="nav-container">
+            <a href="#" class="logo" data-page="home">
+                <svg class="logo-moon" viewBox="0 0 40 40" width="40" height="40">
+                    <path d="M20 2C10.06 2 2 10.06 2 20s8.06 18 18 18c1.5 0 2.96-.18 4.36-.53C17.36 35.15 12 28.18 12 20S17.36 4.85 24.36 2.53C22.96 2.18 21.5 2 20 2z" fill="currentColor"/>
+                </svg>
+                <span>LunaHealth</span>
+            </a>
+            <div class="nav-links">
+                <a href="#" class="nav-link active" data-page="home">Home</a>
+                <a href="#" class="nav-link" data-page="tracker">Cycle Tracker</a>
+                <a href="#" class="nav-link" data-page="profile">My Profile</a>
+                <a href="#" class="nav-link" data-page="nutrition">Nutrition</a>
+                <a href="#" class="nav-link" data-page="findcare">Find Care</a>
+                <a href="#" class="nav-link" data-page="helplines">Helplines</a>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#" class="mobile-nav-link" data-page="home">Home</a>
+        <a href="#" class="mobile-nav-link" data-page="tracker">Cycle Tracker</a>
+        <a href="#" class="mobile-nav-link" data-page="profile">My Profile</a>
+        <a href="#" class="mobile-nav-link" data-page="nutrition">Nutrition</a>
+        <a href="#" class="mobile-nav-link" data-page="findcare">Find Care</a>
+        <a href="#" class="mobile-nav-link" data-page="helplines">Helplines</a>
+    </div>
+
+    <!-- Page Container -->
+    <main class="page-container" id="pageContainer">
+
+        <!-- HOME PAGE -->
+        <section class="page active" id="page-home">
+            <!-- Hero -->
+            <div class="hero">
+                <div class="hero-bg">
+                    <div class="hero-moon-glow"></div>
+                    <svg class="hero-moon" viewBox="0 0 200 200" width="200" height="200">
+                        <defs>
+                            <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" style="stop-color:#ffecd2;stop-opacity:0.4"/>
+                                <stop offset="100%" style="stop-color:#ffecd2;stop-opacity:0"/>
+                            </radialGradient>
+                        </defs>
+                        <circle cx="100" cy="100" r="90" fill="url(#moonGlow)"/>
+                        <path d="M100 15C55.82 15 20 50.82 20 95s35.82 80 80 80c7.5 0 14.8-.9 21.8-2.65C87.8 164.75 62 132.9 62 95S87.8 25.25 121.8 17.65C114.8 15.9 107.5 15 100 15z" fill="#ffecd2" opacity="0.9"/>
+                    </svg>
+                    <div class="stars">
+                        <div class="star" style="top:10%;left:15%;animation-delay:0s"></div>
+                        <div class="star" style="top:20%;left:75%;animation-delay:1.5s"></div>
+                        <div class="star" style="top:50%;left:90%;animation-delay:0.8s"></div>
+                        <div class="star" style="top:70%;left:10%;animation-delay:2s"></div>
+                        <div class="star" style="top:30%;left:50%;animation-delay:0.3s"></div>
+                        <div class="star" style="top:60%;left:35%;animation-delay:1.2s"></div>
+                        <div class="star" style="top:80%;left:65%;animation-delay:1.8s"></div>
+                        <div class="star" style="top:15%;left:40%;animation-delay:0.6s"></div>
+                    </div>
+                </div>
+                <div class="hero-content">
+                    <h1 class="hero-title">Your Health, <em>Illuminated</em></h1>
+                    <p class="hero-subtitle">Empowering women with personalized health insights, cycle tracking, nutrition guidance, and AI-powered support &mdash; all in one nurturing space.</p>
+                    <div class="hero-actions">
+                        <button class="btn btn-primary" data-page="profile">Get Started</button>
+                        <button class="btn btn-outline" data-page="tracker">Track My Cycle</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features -->
+            <div class="features-section">
+                <h2 class="section-title">Everything You Need</h2>
+                <p class="section-subtitle">Comprehensive tools designed with care for every phase of your journey</p>
+                <div class="features-grid">
+                    <div class="feature-card" data-page="tracker">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 48 48" width="48" height="48"><circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="2"/><path d="M24 4C13 4 4 13 4 24s9 20 20 20c3 0 5.9-.5 8.6-1.4C22 40 14 32.8 14 24S22 8 32.6 5.4C29.9 4.5 27 4 24 4z" fill="currentColor" opacity="0.2"/><text x="24" y="28" text-anchor="middle" font-size="14" fill="currentColor" font-family="Nunito">28</text></svg>
+                        </div>
+                        <h3>Cycle & Mood Tracker</h3>
+                        <p>Track your period, symptoms, and mood with an integrated calendar. Receive AI-powered insights about your patterns.</p>
+                    </div>
+                    <div class="feature-card" data-page="profile">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 48 48" width="48" height="48"><circle cx="24" cy="16" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 44c0-10 8-18 18-18s18 8 18 18" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="36" cy="36" r="8" fill="currentColor" opacity="0.2"/><text x="36" y="40" text-anchor="middle" font-size="10" fill="currentColor" font-family="Nunito">+</text></svg>
+                        </div>
+                        <h3>Health Profile</h3>
+                        <p>Input your unique health data to receive personalized advice, insights, and recommendations tailored to your body.</p>
+                    </div>
+                    <div class="feature-card" data-page="nutrition">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 48 48" width="48" height="48"><path d="M24 4C14 4 8 14 8 24c0 12 16 20 16 20s16-8 16-20C40 14 34 4 24 4z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M24 4c0 8-6 12-6 20" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.5"/></svg>
+                        </div>
+                        <h3>Nutrition & Recipes</h3>
+                        <p>Discover diets, recipes, and nutritional facts specifically curated for women's health at every life stage.</p>
+                    </div>
+                    <div class="feature-card" onclick="toggleChatbot()">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 48 48" width="48" height="48"><rect x="4" y="8" width="40" height="28" rx="14" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="22" r="2" fill="currentColor"/><circle cx="30" cy="22" r="2" fill="currentColor"/><path d="M18 28c2 3 10 3 12 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M20 36l-4 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                        </div>
+                        <h3>AI Health Assistant</h3>
+                        <p>Chat with Luna, your AI wellness companion. Get evidence-based answers about women's health from trusted medical sources.</p>
+                    </div>
+                    <div class="feature-card" data-page="findcare">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 48 48" width="48" height="48"><path d="M24 4C16.27 4 10 10.27 10 18c0 11 14 26 14 26s14-15 14-26c0-7.73-6.27-14-14-14zm0 19a5 5 0 110-10 5 5 0 010 10z" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+                        </div>
+                        <h3>Find Care Near You</h3>
+                        <p>Locate hospitals, clinics, pharmacies, and stores with women's hygiene products using our interactive map.</p>
+                    </div>
+                    <div class="feature-card" data-page="helplines">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 48 48" width="48" height="48"><path d="M6.6 18.8a25 25 0 0010.6 10.6l3.5-3.5a1.6 1.6 0 011.7-.4 18.5 18.5 0 005.8 1 1.6 1.6 0 011.6 1.6v5.7A1.6 1.6 0 0128.2 36 27.2 27.2 0 014 11.8 1.6 1.6 0 015.6 10H11a1.6 1.6 0 011.6 1.6 18.5 18.5 0 001 5.8 1.6 1.6 0 01-.4 1.7l-3.5 3.5z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M30 4v10M25 9h10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+                        </div>
+                        <h3>Helplines &amp; Support</h3>
+                        <p>Access crisis hotlines, domestic violence resources, maternal health support, and more &mdash; all free and confidential.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Wellness Tips Carousel -->
+            <div class="tips-section">
+                <h2 class="section-title">Daily Wellness</h2>
+                <div class="tips-carousel" id="tipsCarousel">
+                    <div class="tip-card">
+                        <div class="tip-icon">&#127793;</div>
+                        <h4>Hydration Matters</h4>
+                        <p>Drinking at least 8 glasses of water daily supports hormone balance and reduces bloating during your cycle.</p>
+                    </div>
+                    <div class="tip-card">
+                        <div class="tip-icon">&#128156;</div>
+                        <h4>Move Your Body</h4>
+                        <p>Gentle yoga and walking during menstruation can ease cramps and boost endorphins naturally.</p>
+                    </div>
+                    <div class="tip-card">
+                        <div class="tip-icon">&#127769;</div>
+                        <h4>Sleep Hygiene</h4>
+                        <p>Aim for 7-9 hours of quality sleep. Your body repairs and regulates hormones during deep rest.</p>
+                    </div>
+                    <div class="tip-card">
+                        <div class="tip-icon">&#129505;</div>
+                        <h4>Iron-Rich Foods</h4>
+                        <p>Include spinach, lentils, and red meat in your diet to replenish iron lost during menstruation.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CYCLE TRACKER PAGE -->
+        <section class="page" id="page-tracker">
+            <div class="page-header">
+                <svg class="page-header-icon" viewBox="0 0 40 40" width="40" height="40">
+                    <path d="M20 2C10.06 2 2 10.06 2 20s8.06 18 18 18c1.5 0 2.96-.18 4.36-.53C17.36 35.15 12 28.18 12 20S17.36 4.85 24.36 2.53C22.96 2.18 21.5 2 20 2z" fill="currentColor" opacity="0.3"/>
+                </svg>
+                <h1>Cycle & Wellness Tracker</h1>
+                <p>Track your period, symptoms, and moods. Luna AI will help you discover patterns and insights.</p>
+            </div>
+
+            <div class="tracker-layout">
+                <!-- Calendar -->
+                <div class="tracker-calendar-container">
+                    <div class="calendar-header">
+                        <button class="cal-nav" id="calPrev">&larr;</button>
+                        <h3 id="calMonthYear"></h3>
+                        <button class="cal-nav" id="calNext">&rarr;</button>
+                    </div>
+                    <div class="calendar-weekdays">
+                        <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+                    </div>
+                    <div class="calendar-grid" id="calendarGrid"></div>
+                    <div class="cycle-legend">
+                        <span class="legend-item"><span class="legend-dot period"></span> Period</span>
+                        <span class="legend-item"><span class="legend-dot fertile"></span> Fertile Window</span>
+                        <span class="legend-item"><span class="legend-dot ovulation"></span> Ovulation</span>
+                        <span class="legend-item"><span class="legend-dot today"></span> Today</span>
+                    </div>
+                </div>
+
+                <!-- Day Logger -->
+                <div class="tracker-logger">
+                    <h3 id="loggerDate">Select a date</h3>
+
+                    <div class="logger-section">
+                        <h4>Flow</h4>
+                        <div class="flow-options">
+                            <button class="flow-btn" data-flow="none">None</button>
+                            <button class="flow-btn" data-flow="light">Light</button>
+                            <button class="flow-btn" data-flow="medium">Medium</button>
+                            <button class="flow-btn" data-flow="heavy">Heavy</button>
+                        </div>
+                    </div>
+
+                    <div class="logger-section">
+                        <h4>Mood</h4>
+                        <div class="mood-options">
+                            <button class="mood-btn" data-mood="happy" title="Happy">&#128522;</button>
+                            <button class="mood-btn" data-mood="calm" title="Calm">&#128524;</button>
+                            <button class="mood-btn" data-mood="anxious" title="Anxious">&#128550;</button>
+                            <button class="mood-btn" data-mood="sad" title="Sad">&#128546;</button>
+                            <button class="mood-btn" data-mood="irritable" title="Irritable">&#128548;</button>
+                            <button class="mood-btn" data-mood="energetic" title="Energetic">&#128131;</button>
+                        </div>
+                    </div>
+
+                    <div class="logger-section">
+                        <h4>Symptoms</h4>
+                        <div class="symptom-options">
+                            <label class="symptom-chip"><input type="checkbox" value="cramps"> Cramps</label>
+                            <label class="symptom-chip"><input type="checkbox" value="headache"> Headache</label>
+                            <label class="symptom-chip"><input type="checkbox" value="bloating"> Bloating</label>
+                            <label class="symptom-chip"><input type="checkbox" value="fatigue"> Fatigue</label>
+                            <label class="symptom-chip"><input type="checkbox" value="backpain"> Back Pain</label>
+                            <label class="symptom-chip"><input type="checkbox" value="nausea"> Nausea</label>
+                            <label class="symptom-chip"><input type="checkbox" value="breast-tenderness"> Breast Tenderness</label>
+                            <label class="symptom-chip"><input type="checkbox" value="insomnia"> Insomnia</label>
+                            <label class="symptom-chip"><input type="checkbox" value="acne"> Acne</label>
+                            <label class="symptom-chip"><input type="checkbox" value="cravings"> Cravings</label>
+                        </div>
+                    </div>
+
+                    <div class="logger-section">
+                        <h4>Notes</h4>
+                        <textarea class="logger-notes" id="loggerNotes" placeholder="How are you feeling today?"></textarea>
+                    </div>
+
+                    <button class="btn btn-primary btn-full" id="saveLogBtn">Save Entry</button>
+                </div>
+
+                <!-- AI Insights Panel -->
+                <div class="tracker-insights">
+                    <h3>&#127769; Luna's Insights</h3>
+                    <div class="insight-card" id="cycleInsight">
+                        <h4>Cycle Overview</h4>
+                        <p>Start logging your period to receive personalized cycle predictions and insights.</p>
+                    </div>
+                    <div class="insight-card" id="moodInsight">
+                        <h4>Mood Patterns</h4>
+                        <p>Track your mood daily to discover emotional patterns across your cycle.</p>
+                    </div>
+                    <div class="insight-card" id="symptomInsight">
+                        <h4>Symptom Analysis</h4>
+                        <p>Log symptoms regularly so Luna can identify trends and offer relief suggestions.</p>
+                    </div>
+                    <div class="insight-card" id="wellnessInsight">
+                        <h4>Wellness Tip</h4>
+                        <p>During the follicular phase, your energy rises. It's a great time for high-intensity workouts and tackling big projects!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HEALTH PROFILE PAGE -->
+        <section class="page" id="page-profile">
+            <div class="page-header">
+                <svg class="page-header-icon" viewBox="0 0 40 40" width="40" height="40">
+                    <path d="M20 2C10.06 2 2 10.06 2 20s8.06 18 18 18c1.5 0 2.96-.18 4.36-.53C17.36 35.15 12 28.18 12 20S17.36 4.85 24.36 2.53C22.96 2.18 21.5 2 20 2z" fill="currentColor" opacity="0.3"/>
+                </svg>
+                <h1>My Health Profile</h1>
+                <p>Tell Luna about yourself to receive personalized health insights and recommendations.</p>
+            </div>
+
+            <div class="profile-layout">
+                <form class="profile-form" id="profileForm">
+                    <div class="form-group-row">
+                        <div class="form-group">
+                            <label>Name</label>
+                            <input type="text" id="profileName" placeholder="Your first name">
+                        </div>
+                        <div class="form-group">
+                            <label>Age</label>
+                            <input type="number" id="profileAge" placeholder="e.g. 28" min="13" max="100">
+                        </div>
+                    </div>
+
+                    <div class="form-group-row">
+                        <div class="form-group">
+                            <label>Weight (lbs)</label>
+                            <input type="number" id="profileWeight" placeholder="e.g. 140" min="50" max="500">
+                        </div>
+                        <div class="form-group">
+                            <label>Height</label>
+                            <div class="height-inputs">
+                                <input type="number" id="profileHeightFt" placeholder="ft" min="3" max="8">
+                                <input type="number" id="profileHeightIn" placeholder="in" min="0" max="11">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Occupation / Job</label>
+                        <input type="text" id="profileOccupation" placeholder="e.g. Nurse, Teacher, Office Worker">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Activity Level</label>
+                        <select id="profileActivity">
+                            <option value="">Select...</option>
+                            <option value="sedentary">Sedentary (little to no exercise)</option>
+                            <option value="light">Lightly Active (1-3 days/week)</option>
+                            <option value="moderate">Moderately Active (3-5 days/week)</option>
+                            <option value="active">Very Active (6-7 days/week)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Pregnancy / Period Status</label>
+                        <select id="profilePregnancy">
+                            <option value="">Select...</option>
+                            <option value="regular">Regular periods</option>
+                            <option value="irregular">Irregular periods</option>
+                            <option value="pregnant">Currently pregnant</option>
+                            <option value="postpartum">Postpartum</option>
+                            <option value="trying">Trying to conceive</option>
+                            <option value="perimenopause">Perimenopause</option>
+                            <option value="menopause">Menopause</option>
+                            <option value="none">Prefer not to say</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Average Cycle Length (days)</label>
+                        <input type="number" id="profileCycleLength" placeholder="e.g. 28" min="20" max="45">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Medical Conditions (select all that apply)</label>
+                        <div class="condition-chips">
+                            <label class="condition-chip"><input type="checkbox" value="pcos"> PCOS</label>
+                            <label class="condition-chip"><input type="checkbox" value="endometriosis"> Endometriosis</label>
+                            <label class="condition-chip"><input type="checkbox" value="fibroids"> Fibroids</label>
+                            <label class="condition-chip"><input type="checkbox" value="thyroid"> Thyroid Disorder</label>
+                            <label class="condition-chip"><input type="checkbox" value="diabetes"> Diabetes</label>
+                            <label class="condition-chip"><input type="checkbox" value="anemia"> Anemia</label>
+                            <label class="condition-chip"><input type="checkbox" value="anxiety"> Anxiety</label>
+                            <label class="condition-chip"><input type="checkbox" value="depression"> Depression</label>
+                            <label class="condition-chip"><input type="checkbox" value="migraines"> Migraines</label>
+                            <label class="condition-chip"><input type="checkbox" value="ibs"> IBS</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Additional Notes</label>
+                        <textarea id="profileNotes" placeholder="Any other health information, medications, allergies, or goals..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-full">Save My Profile</button>
+                </form>
+
+                <!-- Profile Insights -->
+                <div class="profile-insights" id="profileInsights" style="display:none;">
+                    <h3>&#10024; Personalized Insights</h3>
+                    <div id="profileInsightContent"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NUTRITION PAGE -->
+        <section class="page" id="page-nutrition">
+            <div class="page-header">
+                <svg class="page-header-icon" viewBox="0 0 40 40" width="40" height="40">
+                    <path d="M20 2C10.06 2 2 10.06 2 20s8.06 18 18 18c1.5 0 2.96-.18 4.36-.53C17.36 35.15 12 28.18 12 20S17.36 4.85 24.36 2.53C22.96 2.18 21.5 2 20 2z" fill="currentColor" opacity="0.3"/>
+                </svg>
+                <h1>Nutrition & Recipes</h1>
+                <p>Nourish your body with foods tailored to support women's health at every stage.</p>
+            </div>
+
+            <!-- Nutrition Tabs -->
+            <div class="nutrition-tabs">
+                <button class="nutrition-tab active" data-ntab="diets">Diets</button>
+                <button class="nutrition-tab" data-ntab="recipes">Recipes</button>
+                <button class="nutrition-tab" data-ntab="facts">Nutrition Facts</button>
+            </div>
+
+            <!-- Diets Tab -->
+            <div class="nutrition-content active" id="ntab-diets">
+                <div class="diet-grid">
+                    <div class="diet-card">
+                        <div class="diet-header" style="background: linear-gradient(135deg, rgba(124,92,191,0.2), rgba(167,139,219,0.1))">
+                            <span class="diet-emoji">&#129382;</span>
+                            <h3>Hormone-Balancing Diet</h3>
+                        </div>
+                        <div class="diet-body">
+                            <p>Designed to support hormonal equilibrium through nutrient-dense whole foods.</p>
+                            <ul>
+                                <li><strong>Focus:</strong> Cruciferous vegetables, healthy fats, fiber-rich foods</li>
+                                <li><strong>Include:</strong> Broccoli, avocado, flaxseeds, wild salmon, sweet potatoes</li>
+                                <li><strong>Limit:</strong> Refined sugar, processed foods, excess caffeine</li>
+                                <li><strong>Best for:</strong> PCOS, irregular periods, PMS symptoms</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="diet-card">
+                        <div class="diet-header" style="background: linear-gradient(135deg, rgba(224,108,159,0.15), rgba(242,160,196,0.08))">
+                            <span class="diet-emoji">&#129392;</span>
+                            <h3>Iron-Boost Diet</h3>
+                        </div>
+                        <div class="diet-body">
+                            <p>Replenish iron stores especially important during and after menstruation.</p>
+                            <ul>
+                                <li><strong>Focus:</strong> Iron-rich foods paired with vitamin C for absorption</li>
+                                <li><strong>Include:</strong> Spinach, lentils, red meat, quinoa, citrus fruits</li>
+                                <li><strong>Limit:</strong> Tea/coffee with meals (inhibits iron absorption)</li>
+                                <li><strong>Best for:</strong> Heavy periods, anemia, fatigue</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="diet-card">
+                        <div class="diet-header" style="background: linear-gradient(135deg, rgba(86,209,199,0.12), rgba(86,209,199,0.05))">
+                            <span class="diet-emoji">&#129361;</span>
+                            <h3>Anti-Inflammatory Diet</h3>
+                        </div>
+                        <div class="diet-body">
+                            <p>Reduce chronic inflammation linked to endometriosis, PCOS, and painful periods.</p>
+                            <ul>
+                                <li><strong>Focus:</strong> Omega-3s, antioxidants, whole grains</li>
+                                <li><strong>Include:</strong> Berries, turmeric, walnuts, olive oil, leafy greens</li>
+                                <li><strong>Limit:</strong> Red meat, fried foods, sugar, dairy</li>
+                                <li><strong>Best for:</strong> Endometriosis, cramps, joint pain</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="diet-card">
+                        <div class="diet-header" style="background: linear-gradient(135deg, rgba(240,199,110,0.15), rgba(253,232,160,0.06))">
+                            <span class="diet-emoji">&#129328;</span>
+                            <h3>Prenatal Nutrition</h3>
+                        </div>
+                        <div class="diet-body">
+                            <p>Essential nutrients for fertility, pregnancy, and postpartum recovery.</p>
+                            <ul>
+                                <li><strong>Focus:</strong> Folate, calcium, DHA, protein</li>
+                                <li><strong>Include:</strong> Eggs, leafy greens, legumes, dairy, fatty fish</li>
+                                <li><strong>Limit:</strong> Raw fish, high-mercury seafood, unpasteurized foods</li>
+                                <li><strong>Best for:</strong> Trying to conceive, pregnancy, breastfeeding</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recipes Tab -->
+            <div class="nutrition-content" id="ntab-recipes">
+                <div class="recipe-grid">
+                    <div class="recipe-card">
+                        <div class="recipe-img" style="background: linear-gradient(135deg, rgba(124,92,191,0.2), rgba(167,139,219,0.08))">
+                            <span class="recipe-emoji">&#129382;</span>
+                        </div>
+                        <div class="recipe-info">
+                            <span class="recipe-tag">Hormone Balance</span>
+                            <h4>Berry Flaxseed Smoothie Bowl</h4>
+                            <p class="recipe-meta">15 min &bull; 320 cal &bull; High fiber</p>
+                            <div class="recipe-details">
+                                <p><strong>Ingredients:</strong></p>
+                                <ul>
+                                    <li>1 cup mixed berries (frozen)</li>
+                                    <li>1 tbsp ground flaxseed</li>
+                                    <li>1/2 banana</li>
+                                    <li>1/2 cup Greek yogurt</li>
+                                    <li>1/4 cup almond milk</li>
+                                    <li>Toppings: granola, chia seeds, honey</li>
+                                </ul>
+                                <p><strong>Instructions:</strong> Blend berries, banana, yogurt, flaxseed, and almond milk until smooth. Pour into a bowl and add toppings. Enjoy immediately!</p>
+                            </div>
+                            <button class="recipe-toggle">View Recipe</button>
+                        </div>
+                    </div>
+                    <div class="recipe-card">
+                        <div class="recipe-img" style="background: linear-gradient(135deg, rgba(86,209,199,0.15), rgba(86,209,199,0.05))">
+                            <span class="recipe-emoji">&#129388;</span>
+                        </div>
+                        <div class="recipe-info">
+                            <span class="recipe-tag">Iron Boost</span>
+                            <h4>Lemon Spinach Lentil Soup</h4>
+                            <p class="recipe-meta">35 min &bull; 280 cal &bull; High iron</p>
+                            <div class="recipe-details">
+                                <p><strong>Ingredients:</strong></p>
+                                <ul>
+                                    <li>1 cup red lentils</li>
+                                    <li>3 cups fresh spinach</li>
+                                    <li>1 lemon (juiced)</li>
+                                    <li>2 cloves garlic, minced</li>
+                                    <li>4 cups vegetable broth</li>
+                                    <li>1 tsp cumin, salt, pepper</li>
+                                </ul>
+                                <p><strong>Instructions:</strong> Saut&eacute; garlic, add lentils and broth. Simmer 20 min. Stir in spinach until wilted, add lemon juice and spices. The vitamin C from lemon enhances iron absorption!</p>
+                            </div>
+                            <button class="recipe-toggle">View Recipe</button>
+                        </div>
+                    </div>
+                    <div class="recipe-card">
+                        <div class="recipe-img" style="background: linear-gradient(135deg, rgba(240,199,110,0.15), rgba(253,232,160,0.06))">
+                            <span class="recipe-emoji">&#129367;</span>
+                        </div>
+                        <div class="recipe-info">
+                            <span class="recipe-tag">Anti-Inflammatory</span>
+                            <h4>Golden Turmeric Salmon Bowl</h4>
+                            <p class="recipe-meta">30 min &bull; 450 cal &bull; Omega-3 rich</p>
+                            <div class="recipe-details">
+                                <p><strong>Ingredients:</strong></p>
+                                <ul>
+                                    <li>1 salmon fillet</li>
+                                    <li>1 cup brown rice</li>
+                                    <li>1 tsp turmeric + 1/2 tsp black pepper</li>
+                                    <li>1 cup roasted sweet potato</li>
+                                    <li>Avocado slices</li>
+                                    <li>Drizzle: olive oil, lemon</li>
+                                </ul>
+                                <p><strong>Instructions:</strong> Season salmon with turmeric and pepper, bake at 400&deg;F for 15 min. Serve over brown rice with sweet potato and avocado. Black pepper increases turmeric absorption by 2000%!</p>
+                            </div>
+                            <button class="recipe-toggle">View Recipe</button>
+                        </div>
+                    </div>
+                    <div class="recipe-card">
+                        <div class="recipe-img" style="background: linear-gradient(135deg, rgba(224,108,159,0.15), rgba(242,160,196,0.06))">
+                            <span class="recipe-emoji">&#127825;</span>
+                        </div>
+                        <div class="recipe-info">
+                            <span class="recipe-tag">Period Comfort</span>
+                            <h4>Dark Chocolate Chia Pudding</h4>
+                            <p class="recipe-meta">10 min + chill &bull; 250 cal &bull; Magnesium rich</p>
+                            <div class="recipe-details">
+                                <p><strong>Ingredients:</strong></p>
+                                <ul>
+                                    <li>3 tbsp chia seeds</li>
+                                    <li>1 cup oat milk</li>
+                                    <li>2 tbsp raw cacao powder</li>
+                                    <li>1 tbsp maple syrup</li>
+                                    <li>Toppings: raspberries, coconut flakes</li>
+                                </ul>
+                                <p><strong>Instructions:</strong> Mix chia seeds, oat milk, cacao, and maple syrup. Refrigerate 4+ hours or overnight. Top with raspberries and coconut. Cacao is rich in magnesium which helps ease cramps!</p>
+                            </div>
+                            <button class="recipe-toggle">View Recipe</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nutrition Facts Tab -->
+            <div class="nutrition-content" id="ntab-facts">
+                <div class="facts-grid">
+                    <div class="fact-card">
+                        <div class="fact-nutrient">Iron</div>
+                        <div class="fact-rda">RDA: 18mg/day (women 19-50)</div>
+                        <p>Essential for oxygen transport. Women need nearly 2x more iron than men due to menstrual losses. Pair with vitamin C for better absorption.</p>
+                        <div class="fact-sources"><strong>Top sources:</strong> Spinach, lentils, red meat, fortified cereals, tofu</div>
+                    </div>
+                    <div class="fact-card">
+                        <div class="fact-nutrient">Folate (B9)</div>
+                        <div class="fact-rda">RDA: 400mcg/day (600mcg if pregnant)</div>
+                        <p>Critical for DNA synthesis and neural tube development. All women of childbearing age should ensure adequate folate intake.</p>
+                        <div class="fact-sources"><strong>Top sources:</strong> Leafy greens, asparagus, beans, fortified grains, avocado</div>
+                    </div>
+                    <div class="fact-card">
+                        <div class="fact-nutrient">Calcium</div>
+                        <div class="fact-rda">RDA: 1000mg/day (1200mg if 51+)</div>
+                        <p>Women are 4x more likely to develop osteoporosis. Calcium plus vitamin D is essential for bone density, especially post-menopause.</p>
+                        <div class="fact-sources"><strong>Top sources:</strong> Dairy, sardines, fortified plant milk, kale, almonds</div>
+                    </div>
+                    <div class="fact-card">
+                        <div class="fact-nutrient">Omega-3 Fatty Acids</div>
+                        <div class="fact-rda">RDA: 1.1g/day ALA</div>
+                        <p>Reduces inflammation and menstrual pain. Studies show omega-3s can be as effective as ibuprofen for period cramps.</p>
+                        <div class="fact-sources"><strong>Top sources:</strong> Salmon, walnuts, flaxseeds, chia seeds, sardines</div>
+                    </div>
+                    <div class="fact-card">
+                        <div class="fact-nutrient">Magnesium</div>
+                        <div class="fact-rda">RDA: 310-320mg/day</div>
+                        <p>The relaxation mineral. Helps with cramps, sleep, anxiety, and PMS. Up to 75% of women don't get enough magnesium.</p>
+                        <div class="fact-sources"><strong>Top sources:</strong> Dark chocolate, pumpkin seeds, almonds, spinach, avocado</div>
+                    </div>
+                    <div class="fact-card">
+                        <div class="fact-nutrient">Vitamin D</div>
+                        <div class="fact-rda">RDA: 600 IU/day (800 IU if 71+)</div>
+                        <p>Supports calcium absorption, immune function, and mood. Deficiency is linked to PCOS, endometriosis, and depression.</p>
+                        <div class="fact-sources"><strong>Top sources:</strong> Sunlight, fatty fish, fortified milk, egg yolks, mushrooms</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FIND CARE PAGE -->
+        <section class="page" id="page-findcare">
+            <div class="page-header">
+                <svg class="page-header-icon" viewBox="0 0 40 40" width="40" height="40">
+                    <path d="M20 2C10.06 2 2 10.06 2 20s8.06 18 18 18c1.5 0 2.96-.18 4.36-.53C17.36 35.15 12 28.18 12 20S17.36 4.85 24.36 2.53C22.96 2.18 21.5 2 20 2z" fill="currentColor" opacity="0.3"/>
+                </svg>
+                <h1>Find Care Near You</h1>
+                <p>Locate hospitals, clinics, health centers, pharmacies, and women's hygiene products nearby.</p>
+            </div>
+
+            <div class="findcare-layout">
+                <!-- Search & Filter Bar -->
+                <div class="findcare-controls">
+                    <div class="findcare-search-row">
+                        <div class="findcare-search-box">
+                            <svg class="findcare-search-icon" viewBox="0 0 24 24" width="18" height="18"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                            <input type="text" id="findcareSearch" placeholder="Search by city, zip code, or address...">
+                        </div>
+                        <button class="btn btn-primary findcare-search-btn" id="findcareSearchBtn">
+                            <svg viewBox="0 0 24 24" width="16" height="16"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                            Search
+                        </button>
+                        <button class="btn btn-outline findcare-locate-btn" id="findcareLocateBtn" title="Use my location">
+                            <svg viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="3" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+                            My Location
+                        </button>
+                    </div>
+                    <div class="findcare-filters">
+                        <button class="findcare-filter active" data-filter="hospital">
+                            <span class="filter-icon">&#127973;</span> Hospitals
+                        </button>
+                        <button class="findcare-filter active" data-filter="clinic">
+                            <span class="filter-icon">&#129657;</span> Clinics
+                        </button>
+                        <button class="findcare-filter active" data-filter="health_center">
+                            <span class="filter-icon">&#127913;</span> Health Centers
+                        </button>
+                        <button class="findcare-filter active" data-filter="pharmacy">
+                            <span class="filter-icon">&#128138;</span> Pharmacies
+                        </button>
+                        <button class="findcare-filter active" data-filter="hygiene">
+                            <span class="filter-icon">&#128717;</span> Hygiene Products
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Map & Results -->
+                <div class="findcare-content">
+                    <div class="findcare-map-container">
+                        <div id="findcareMap" class="findcare-map"></div>
+                        <div class="findcare-map-overlay" id="findcareMapOverlay">
+                            <div class="map-overlay-content">
+                                <svg viewBox="0 0 48 48" width="48" height="48"><path d="M24 4C16.27 4 10 10.27 10 18c0 11 14 26 14 26s14-15 14-26c0-7.73-6.27-14-14-14zm0 19a5 5 0 110-10 5 5 0 010 10z" fill="currentColor" opacity="0.3"/></svg>
+                                <h3>Search or enable location</h3>
+                                <p>Enter an address above or click "My Location" to find care near you.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="findcare-results" id="findcareResults">
+                        <div class="findcare-results-header">
+                            <h3>Nearby Results</h3>
+                            <span class="findcare-count" id="findcareCount">0 places found</span>
+                        </div>
+                        <div class="findcare-results-list" id="findcareResultsList">
+                            <div class="findcare-empty-state">
+                                <p>Search for a location to see nearby health services and stores.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Women's Health Resources Info -->
+                <div class="findcare-info-section">
+                    <h2 class="section-title">Women's Health Resources</h2>
+                    <p class="section-subtitle">What you can find through our locator</p>
+                    <div class="findcare-info-grid">
+                        <div class="findcare-info-card">
+                            <span class="findcare-info-icon">&#127973;</span>
+                            <h4>Hospitals</h4>
+                            <p>Full-service hospitals with OB/GYN departments, emergency care, maternity wards, and specialized women's health units.</p>
+                        </div>
+                        <div class="findcare-info-card">
+                            <span class="findcare-info-icon">&#129657;</span>
+                            <h4>Clinics</h4>
+                            <p>Women's health clinics offering routine checkups, Pap smears, breast exams, contraception, and preventive screenings.</p>
+                        </div>
+                        <div class="findcare-info-card">
+                            <span class="findcare-info-icon">&#127913;</span>
+                            <h4>Health Centers</h4>
+                            <p>Community health centers providing affordable primary care, reproductive health services, and mental health support.</p>
+                        </div>
+                        <div class="findcare-info-card">
+                            <span class="findcare-info-icon">&#128138;</span>
+                            <h4>Pharmacies</h4>
+                            <p>Local pharmacies for prescriptions, emergency contraception, prenatal vitamins, and over-the-counter health products.</p>
+                        </div>
+                        <div class="findcare-info-card">
+                            <span class="findcare-info-icon">&#128717;</span>
+                            <h4>Hygiene Products</h4>
+                            <p>Stores carrying menstrual products, feminine hygiene essentials, organic options, and sustainable period care products.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HELPLINES PAGE -->
+        <section class="page" id="page-helplines">
+            <div class="page-header">
+                <svg class="page-header-icon" viewBox="0 0 40 40" width="40" height="40">
+                    <path d="M20 2C10.06 2 2 10.06 2 20s8.06 18 18 18c1.5 0 2.96-.18 4.36-.53C17.36 35.15 12 28.18 12 20S17.36 4.85 24.36 2.53C22.96 2.18 21.5 2 20 2z" fill="currentColor" opacity="0.3"/>
+                </svg>
+                <h1>Helplines &amp; Support</h1>
+                <p>You are never alone. These hotlines offer free, confidential support 24/7.</p>
+            </div>
+
+            <div class="helplines-layout">
+                <!-- Crisis Banner -->
+                <div class="helplines-crisis-banner">
+                    <div class="crisis-banner-icon">
+                        <svg viewBox="0 0 32 32" width="32" height="32"><path d="M16 2C8.27 2 2 8.27 2 16s6.27 14 14 14 14-6.27 14-14S23.73 2 16 2zm0 20a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm1.5-6.5c0 .83-.67 1.5-1.5 1.5s-1.5-.67-1.5-1.5V9.5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5v6z" fill="currentColor"/></svg>
+                    </div>
+                    <div class="crisis-banner-text">
+                        <h3>In immediate danger?</h3>
+                        <p>If you or someone you know is in immediate danger, please call <strong>911</strong> or your local emergency number right away.</p>
+                    </div>
+                    <a href="tel:911" class="btn btn-primary crisis-call-btn">Call 911</a>
+                </div>
+
+                <!-- Hotline Categories -->
+                <div class="helplines-section">
+                    <h2 class="helplines-category-title">
+                        <span class="helplines-cat-icon">&#128156;</span>
+                        Crisis &amp; Mental Health
+                    </h2>
+                    <div class="helplines-grid">
+                        <div class="helpline-card helpline-card--crisis">
+                            <div class="helpline-badge">24/7</div>
+                            <h3>988 Suicide &amp; Crisis Lifeline</h3>
+                            <p>Free, confidential emotional support for people in suicidal crisis or emotional distress.</p>
+                            <div class="helpline-contact-group">
+                                <a href="tel:988" class="helpline-phone">
+                                    <svg viewBox="0 0 24 24" width="16" height="16"><path d="M6.6 10.8a15.3 15.3 0 006.6 6.6l2.2-2.2a1 1 0 011-.2 11.4 11.4 0 003.6.6 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.4 11.4 0 00.6 3.6 1 1 0 01-.3 1L6.6 10.8z" fill="currentColor"/></svg>
+                                    Call 988
+                                </a>
+                                <span class="helpline-text-option">Text "HELLO" to 741741</span>
+                            </div>
+                            <div class="helpline-extra">Also available via chat at <strong>988lifeline.org</strong></div>
+                        </div>
+
+                        <div class="helpline-card helpline-card--crisis">
+                            <div class="helpline-badge">24/7</div>
+                            <h3>Crisis Text Line</h3>
+                            <p>Free crisis counseling via text message for anyone in emotional distress.</p>
+                            <div class="helpline-contact-group">
+                                <span class="helpline-text-option">Text "HOME" to 741741</span>
+                            </div>
+                            <div class="helpline-extra">Trained counselors respond within minutes</div>
+                        </div>
+
+                        <div class="helpline-card helpline-card--crisis">
+                            <div class="helpline-badge">24/7</div>
+                            <h3>SAMHSA National Helpline</h3>
+                            <p>Free referral and information service for mental health and substance use disorders.</p>
+                            <div class="helpline-contact-group">
+                                <a href="tel:18006624357" class="helpline-phone">
+                                    <svg viewBox="0 0 24 24" width="16" height="16"><path d="M6.6 10.8a15.3 15.3 0 006.6 6.6l2.2-2.2a1 1 0 011-.2 11.4 11.4 0 003.6.6 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.4 11.4 0 00.6 3.6 1 1 0 01-.3 1L6.6 10.8z" fill="currentColor"/></svg>
+                                    1-800-662-4357
+                                </a>
+                            </div>
+                            <div class="helpline-extra">Available in English and Spanish</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="helplines-section">
+                    <h2 class="helplines-category-title">
+                        <span class="helplines-cat-icon">&#128170;</span>
+                        Domestic Violence &amp; Sexual Assault
+                    </h2>
+                    <div class="helplines-grid">
+                        <div class="helpline-card helpline-card--dv">
+                            <div class="helpline-badge">24/7</div>
+                            <h3>National Domestic Violence Hotline</h3>
+                            <p>Confidential support, resources, and safety planning for victims and survivors of domestic violence.</p>
+                            <div class="helpline-contact-group">
+                                <a href="tel:18007997233" class="helpline-phone">
+                                    <svg viewBox="0 0 24 24" width="16" height="16"><path d="M6.6 10.8a15.3 15.3 0 006.6 6.6l2.2-2.2a1 1 0 011-.2 11.4 11.4 0 003.6.6 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.4 11.4 0 00.6 3.6 1 1 0 01-.3 1L6.6 10.8z" fill="currentColor"/></svg>
+                                    1-800-799-7233
+                                </a>
+                                <span class="helpline-text-option">Text "START" to 88788</span>
+                            </div>
+                            <div class="helpline-extra">TTY: 1-800-787-3224 &bull; thehotline.org live chat</div>
+                        </div>
+
+                        <div class="helpline-card helpline-card--dv">
+                            <div class="helpline-badge">24/7</div>
+                            <h3>RAINN Sexual Assault Hotline</h3>
+                            <p>Free, confidential support for survivors of sexual violence and their loved ones.</p>
+                            <div class="helpline-contact-group">
+                                <a href="tel:18006564673" class="helpline-phone">
+                                    <svg viewBox="0 0 24 24" width="16" height="16"><path d="M6.6 10.8a15.3 15.3 0 006.6 6.6l2.2-2.2a1 1 0 011-.2 11.4 11.4 0 003.6.6 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.4 11.4 0 00.6 3.6 1 1 0 01-.3 1L6.6 10.8z" fill="currentColor"/></svg>
+                                    1-800-656-4673
+                                </a>
+                            </div>
+                            <div class="helpline-extra">Online chat at <strong>rainn.org</strong></div>
+                        </div>
+
+                        <div class="helpline-card helpline-card--dv">
+                            <div class="helpline-badge">24/7</div>
+                            <h3>National Human Trafficking Hotline</h3>
+                            <p>Report tips, connect with services, and get help for trafficking victims and survivors.</p>
+                            <div class="helpline-contact-group">
+                                <a href="tel:18883737888" class="helpline-phone">
+                                    <svg viewBox="0 0 24 24" width="16" height="16"><path d="M6.6 10.8a15.3 15.3 0 006.6 6.6l2.2-2.2a1 1 0 011-.2 11.4 11.4 0 003.6.6 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.4 11.4 0 00.6 3.6 1 1 0 01-.3 1L6.6 10.8z" fill="currentColor"/></svg>
+                                    1-888-373-7888
+                                </a>
+                                <span class="helpline-text-option">Text "HELP" to 233733</span>
+                            </div>
+                            <div class="helpline-extra">200+ languages available</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="helplines-section">
+                    <h2 class="helplines-category-title">
+                        <span class="helplines-cat-icon">&#129328;</span>
+                        Maternal &amp; Reproductive Health
+                    </h2>
+                    <div class="helplines-grid">
+                        <div class="helpline-card helpline-card--maternal">
+                            <div class="helpline-badge">24/7</div>
+                            <h3>Postpartum Support International</h3>
+                            <p>Support for perinatal mood and anxiety disorders including postpartum depression.</p>
+                            <div class="helpline-contact-group">
+                                <a href="tel:18009444773" class="helpline-phone">
+                                    <svg viewBox="0 0 24 24" width="16" height="16"><path d="M6.6 10.8a15.3 15.3 0 006.6 6.6l2.2-2.2a1 1 0 011-.2 11.4 11.4 0 003.6.6 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.4 11.4 0 00.6 3.6 1 1 0 01-.3 1L6.6 10.8z" fill="currentColor"/></svg>
+                                    1-800-944-4773
+                                </a>
+                                <span class="helpline-text-option">Text "HELP" to 988</span>
+                            </div>
+                            <div class="helpline-extra">Specialists in perinatal mental health &bull; postpartum.net</div>
+                        </div>
+
+                        <div class="helpline-card helpline-card--maternal">
+                            <h3>Planned Parenthood Hotline</h3>
+                            <p>Information and referrals for reproductive health services, contraception, and family planning.</p>
+                            <div class="helpline-contact-group">
+                                <a href="tel:18002307526" class="helpline-phone">
+                                    <svg viewBox="0 0 24 24" width="16" height="16"><path d="M6.6 10.8a15.3 15.3 0 006.6 6.6l2.2-2.2a1 1 0 011-.2 11.4 11.4 0 003.6.6 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.4 11.4 0 00.6 3.6 1 1 0 01-.3 1L6.6 10.8z" fill="currentColor"/></svg>
+                                    1-800-230-7526
+                                </a>
+                            </div>
+                            <div class="helpline-extra">Chat online at <strong>plannedparenthood.org</strong></div>
+                        </div>
+
+                        <div class="helpline-card helpline-card--maternal">
+                            <h3>National Maternal Mental Health Hotline</h3>
+                            <p>Free, confidential support for pregnant and postpartum women experiencing emotional challenges.</p>
+                            <div class="helpline-contact-group">
+                                <a href="tel:18336929355" class="helpline-phone">
+                                    <svg viewBox="0 0 24 24" width="16" height="16"><path d="M6.6 10.8a15.3 15.3 0 006.6 6.6l2.2-2.2a1 1 0 011-.2 11.4 11.4 0 003.6.6 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.4 11.4 0 00.6 3.6 1 1 0 01-.3 1L6.6 10.8z" fill="currentColor"/></svg>
+                                    1-833-692-9355
+                                </a>
+                            </div>
+                            <div class="helpline-extra">Available in English &amp; Spanish &bull; 24/7</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="helplines-section">
+                    <h2 class="helplines-category-title">
+                        <span class="helplines-cat-icon">&#127752;</span>
+                        LGBTQ+ &amp; Youth Support
+                    </h2>
+                    <div class="helplines-grid">
+                        <div class="helpline-card helpline-card--lgbtq">
+                            <div class="helpline-badge">24/7</div>
+                            <h3>Trevor Project (LGBTQ+ Youth)</h3>
+                            <p>Crisis intervention and suicide prevention for LGBTQ+ young people under 25.</p>
+                            <div class="helpline-contact-group">
+                                <a href="tel:18664887386" class="helpline-phone">
+                                    <svg viewBox="0 0 24 24" width="16" height="16"><path d="M6.6 10.8a15.3 15.3 0 006.6 6.6l2.2-2.2a1 1 0 011-.2 11.4 11.4 0 003.6.6 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.4 11.4 0 00.6 3.6 1 1 0 01-.3 1L6.6 10.8z" fill="currentColor"/></svg>
+                                    1-866-488-7386
+                                </a>
+                                <span class="helpline-text-option">Text "START" to 678-678</span>
+                            </div>
+                            <div class="helpline-extra">TrevorChat at <strong>thetrevorproject.org</strong></div>
+                        </div>
+
+                        <div class="helpline-card helpline-card--lgbtq">
+                            <h3>Trans Lifeline</h3>
+                            <p>Peer support by and for the transgender community. No non-consensual active rescue.</p>
+                            <div class="helpline-contact-group">
+                                <a href="tel:18775658860" class="helpline-phone">
+                                    <svg viewBox="0 0 24 24" width="16" height="16"><path d="M6.6 10.8a15.3 15.3 0 006.6 6.6l2.2-2.2a1 1 0 011-.2 11.4 11.4 0 003.6.6 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.4 11.4 0 00.6 3.6 1 1 0 01-.3 1L6.6 10.8z" fill="currentColor"/></svg>
+                                    1-877-565-8860
+                                </a>
+                            </div>
+                            <div class="helpline-extra">En Espa&ntilde;ol: 1-877-330-6366</div>
+                        </div>
+
+                        <div class="helpline-card helpline-card--lgbtq">
+                            <div class="helpline-badge">24/7</div>
+                            <h3>Childhelp National Child Abuse Hotline</h3>
+                            <p>Crisis support for children and adults who are affected by child abuse.</p>
+                            <div class="helpline-contact-group">
+                                <a href="tel:18004224453" class="helpline-phone">
+                                    <svg viewBox="0 0 24 24" width="16" height="16"><path d="M6.6 10.8a15.3 15.3 0 006.6 6.6l2.2-2.2a1 1 0 011-.2 11.4 11.4 0 003.6.6 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.4 11.4 0 00.6 3.6 1 1 0 01-.3 1L6.6 10.8z" fill="currentColor"/></svg>
+                                    1-800-422-4453
+                                </a>
+                            </div>
+                            <div class="helpline-extra">Professional crisis counselors available</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="helplines-section">
+                    <h2 class="helplines-category-title">
+                        <span class="helplines-cat-icon">&#128172;</span>
+                        Eating Disorders &amp; Addiction
+                    </h2>
+                    <div class="helplines-grid">
+                        <div class="helpline-card helpline-card--ed">
+                            <h3>National Eating Disorders Association</h3>
+                            <p>Support, resources, and treatment referrals for people affected by eating disorders.</p>
+                            <div class="helpline-contact-group">
+                                <a href="tel:18009312237" class="helpline-phone">
+                                    <svg viewBox="0 0 24 24" width="16" height="16"><path d="M6.6 10.8a15.3 15.3 0 006.6 6.6l2.2-2.2a1 1 0 011-.2 11.4 11.4 0 003.6.6 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.4 11.4 0 00.6 3.6 1 1 0 01-.3 1L6.6 10.8z" fill="currentColor"/></svg>
+                                    1-800-931-2237
+                                </a>
+                                <span class="helpline-text-option">Text "NEDA" to 741741</span>
+                            </div>
+                            <div class="helpline-extra">Mon-Thu 11am-9pm ET, Fri 11am-5pm ET</div>
+                        </div>
+
+                        <div class="helpline-card helpline-card--ed">
+                            <div class="helpline-badge">24/7</div>
+                            <h3>Alcoholics Anonymous</h3>
+                            <p>Support for women struggling with alcohol addiction through a worldwide fellowship.</p>
+                            <div class="helpline-contact-group">
+                                <a href="tel:12128703400" class="helpline-phone">
+                                    <svg viewBox="0 0 24 24" width="16" height="16"><path d="M6.6 10.8a15.3 15.3 0 006.6 6.6l2.2-2.2a1 1 0 011-.2 11.4 11.4 0 003.6.6 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.4 11.4 0 00.6 3.6 1 1 0 01-.3 1L6.6 10.8z" fill="currentColor"/></svg>
+                                    1-212-870-3400
+                                </a>
+                            </div>
+                            <div class="helpline-extra">Find local meetings at <strong>aa.org</strong></div>
+                        </div>
+
+                        <div class="helpline-card helpline-card--ed">
+                            <div class="helpline-badge">24/7</div>
+                            <h3>SAMHSA Treatment Referral</h3>
+                            <p>Free referral service for substance abuse treatment facilities and support groups.</p>
+                            <div class="helpline-contact-group">
+                                <a href="tel:18006624357" class="helpline-phone">
+                                    <svg viewBox="0 0 24 24" width="16" height="16"><path d="M6.6 10.8a15.3 15.3 0 006.6 6.6l2.2-2.2a1 1 0 011-.2 11.4 11.4 0 003.6.6 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.4 11.4 0 00.6 3.6 1 1 0 01-.3 1L6.6 10.8z" fill="currentColor"/></svg>
+                                    1-800-662-4357
+                                </a>
+                            </div>
+                            <div class="helpline-extra">Treatment locator at <strong>findtreatment.gov</strong></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reassurance footer -->
+                <div class="helplines-footer">
+                    <div class="helplines-footer-icon">&#127769;</div>
+                    <h3>You deserve support</h3>
+                    <p>Reaching out for help is a sign of strength, not weakness. All calls and texts to these services are free, confidential, and available to anyone regardless of insurance status. You are worthy of care.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- AI Chatbot Popup -->
+    <div class="chatbot-overlay" id="chatbotOverlay"></div>
+    <div class="chatbot-container" id="chatbotContainer">
+        <div class="chatbot-header">
+            <div class="chatbot-header-info">
+                <svg class="chatbot-moon" viewBox="0 0 30 30" width="24" height="24">
+                    <path d="M15 1.5C7.55 1.5 1.5 7.55 1.5 15s6.05 13.5 13.5 13.5c1.13 0 2.22-.14 3.27-.4C12.77 26.36 9 21.14 9 15S12.77 3.64 18.27 1.9C17.22 1.64 16.13 1.5 15 1.5z" fill="currentColor"/>
+                </svg>
+                <div>
+                    <h4>Luna AI</h4>
+                    <span class="chatbot-status">Women's Health Assistant</span>
+                </div>
+            </div>
+            <button class="chatbot-close" onclick="toggleChatbot()">&times;</button>
+        </div>
+        <div class="chatbot-messages" id="chatbotMessages">
+            <div class="chat-message bot">
+                <div class="chat-avatar">
+                    <svg viewBox="0 0 30 30" width="20" height="20"><path d="M15 1.5C7.55 1.5 1.5 7.55 1.5 15s6.05 13.5 13.5 13.5c1.13 0 2.22-.14 3.27-.4C12.77 26.36 9 21.14 9 15S12.77 3.64 18.27 1.9C17.22 1.64 16.13 1.5 15 1.5z" fill="currentColor"/></svg>
+                </div>
+                <div class="chat-bubble">
+                    <p>Hi there! I'm <strong>Luna</strong>, your women's health assistant. &#127769;</p>
+                    <p>I'm here to provide evidence-based information on women's health topics, from menstrual health and fertility to nutrition and mental wellness.</p>
+                    <p>How can I help you today? Here are some topics I can assist with:</p>
+                    <ul>
+                        <li>Menstrual cycle &amp; period health</li>
+                        <li>Nutrition &amp; diet guidance</li>
+                        <li>Pregnancy &amp; fertility</li>
+                        <li>Hormone balance &amp; PCOS</li>
+                        <li>Mental health &amp; self-care</li>
+                    </ul>
+                    <p><em>Note: I provide informational support only. Always consult your healthcare provider for medical decisions.</em></p>
+                </div>
+            </div>
+        </div>
+        <div class="chatbot-suggestions">
+            <button class="chat-suggestion" onclick="sendSuggestion(this)">What foods help with period cramps?</button>
+            <button class="chat-suggestion" onclick="sendSuggestion(this)">How can I balance my hormones naturally?</button>
+            <button class="chat-suggestion" onclick="sendSuggestion(this)">Tips for managing PMS symptoms</button>
+        </div>
+        <div class="chatbot-input">
+            <textarea id="chatInput" placeholder="Ask Luna anything about women's health..." rows="1"></textarea>
+            <button class="chat-send" id="chatSendBtn" onclick="sendMessage()">
+                <svg viewBox="0 0 24 24" width="20" height="20"><path d="M2 21l21-9L2 3v7l15 2-15 2z" fill="currentColor"/></svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Floating Chat Button -->
+    <button class="chatbot-fab" id="chatbotFab" onclick="toggleChatbot()">
+        <svg class="fab-moon" viewBox="0 0 30 30" width="28" height="28">
+            <path d="M15 1.5C7.55 1.5 1.5 7.55 1.5 15s6.05 13.5 13.5 13.5c1.13 0 2.22-.14 3.27-.4C12.77 26.36 9 21.14 9 15S12.77 3.64 18.27 1.9C17.22 1.64 16.13 1.5 15 1.5z" fill="currentColor"/>
+        </svg>
+        <span class="fab-pulse"></span>
+    </button>
+
+    <!-- Toast notification -->
+    <div class="toast" id="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
